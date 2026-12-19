@@ -325,7 +325,7 @@
               </a>
               <span class="inline-flex items-center gap-2">
                 <i class="fa-solid fa-globe text-cyan-400"></i>
-                <span>cmsweb.com.ar</span>
+                <span data-cms-field="domainText">cmsweb.com.ar</span>
               </span>
             </div>
           </div>
@@ -1276,17 +1276,23 @@
     </div>
   </div>
 
-  <!-- ================= CPANEL DE ADMINISTRACIÓN (EDITOR TOTAL + COLORES Y FOOTER) ================= -->
+  <!-- ================= CPANEL DE ADMINISTRACIÓN (EDITOR TOTAL + FIREBASE NUBE) ================= -->
   <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-slate-950/90 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="admin-panel-title">
     <div class="w-full max-w-3xl max-h-[92vh] rounded-3xl bg-slate-900 border border-cyan-500/40 shadow-2xl flex flex-col overflow-hidden text-slate-100">
       <!-- Encabezado Admin -->
-      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-800 shrink-0 bg-slate-950/80">
+      <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-slate-800 shrink-0 bg-slate-950/80">
         <div>
-          <h3 id="admin-panel-title" class="text-lg font-extrabold text-white">cPanel — Editor Total de CMS WEB</h3>
-          <p class="text-xs text-slate-400">Editá colores, textos, servicios, FAQ y footer en vivo. Luego descargá tu index.html listo para subir.</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 id="admin-panel-title" class="text-lg font-extrabold text-white">cPanel — Editor Total</h3>
+            <span id="firebase-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 border border-amber-400/40 text-amber-300">
+              <i class="fa-solid fa-cloud-slash text-[10px]"></i>
+              <span>Modo Local</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">Editá colores, textos, servicios, FAQ y footer. Al guardar, se sincroniza en vivo.</p>
         </div>
         <button id="admin-panel-close" type="button" aria-label="Cerrar panel"
-                class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition">
+                class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition shrink-0">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
       </div>
@@ -1720,7 +1726,7 @@
         <button id="admin-download-html" type="button"
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/40 text-cyan-300 font-semibold text-xs sm:text-sm hover:bg-cyan-500/10 transition">
           <i class="fa-solid fa-download"></i>
-          <span>Descargar index.html actualizado</span>
+          <span>Descargar respaldo HTML</span>
         </button>
         <div class="w-full sm:w-auto flex items-center gap-2">
           <button id="admin-reset-btn" type="button"
@@ -1743,7 +1749,7 @@
     <span id="toast-message"></span>
   </div>
 
-  <!-- ================= DATOS EDITABLES EMBEBIDOS (CMS COMPLETO + COLORES) ================= -->
+  <!-- ================= DATOS EDITABLES EMBEBIDOS (RESPALDO INICIAL) ================= -->
   <script id="cms-embedded-data" type="application/json">
     {
       "brandStart": "CMS",
@@ -1822,14 +1828,102 @@
     }
   </script>
 
-  <!-- ================= JAVASCRIPT DE INTERACTIVIDAD ================= -->
+  <!-- ================= FIREBASE SDK (COMPAT) PARA GUARDADO EN LA NUBE ================= -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- ================= JAVASCRIPT DE INTERACTIVIDAD + FIREBASE FIRESTORE ================= -->
   <script>
     (function () {
       'use strict';
 
+      // =========================================================================
+      // CONFIGURACIÓN DE FIREBASE (Proyecto cmsweb27 conectado en vivo)
+      // =========================================================================
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyD7myQkNbUw0pGhZNQP3-XEO3P_xVrFIxg",
+        authDomain: "cmsweb27.firebaseapp.com",
+        projectId: "cmsweb27",
+        storageBucket: "cmsweb27.firebasestorage.app",
+        messagingSenderId: "225269723989",
+        appId: "1:225269723989:web:d4193893d47db491f635dc"
+      };
+
+      const FIREBASE_COLLECTION = 'cmsweb_config';
+      const FIREBASE_DOC_ID = 'site_data';
       const STORAGE_KEY = 'cmsweb_admin_data_v1';
       // Clave maestra de respaldo del administrador ("admin") codificada
       const MASTER_RECOVERY_KEY = [104, 107, 116, 112, 117];
+
+      let firebaseDb = null;
+      let firebaseReady = false;
+
+      function updateFirebaseBadge(status, label) {
+        const badge = document.getElementById('firebase-status-badge');
+        if (!badge) return;
+        if (status === 'connected') {
+          badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300';
+          badge.innerHTML = '<i class="fa-solid fa-cloud-check text-[10px]"></i><span>' + (label || 'Firebase en Vivo') + '</span>';
+        } else if (status === 'error') {
+          badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 border border-rose-400/40 text-rose-300';
+          badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-[10px]"></i><span>' + (label || 'Revisar Reglas Firebase') + '</span>';
+        } else {
+          badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 border border-amber-400/40 text-amber-300';
+          badge.innerHTML = '<i class="fa-solid fa-cloud-slash text-[10px]"></i><span>' + (label || 'Modo Local') + '</span>';
+        }
+      }
+
+      function initFirebaseConnection() {
+        try {
+          const isConfigured =
+            typeof window.firebase !== 'undefined' &&
+            FIREBASE_CONFIG.apiKey &&
+            !FIREBASE_CONFIG.apiKey.includes('PEGA_TU_') &&
+            FIREBASE_CONFIG.projectId &&
+            !FIREBASE_CONFIG.projectId.includes('PEGA_TU_');
+
+          if (!isConfigured) {
+            updateFirebaseBadge('local', 'Modo Local (falta config)');
+            return;
+          }
+
+          if (!window.firebase.apps.length) {
+            window.firebase.initializeApp(FIREBASE_CONFIG);
+          }
+          firebaseDb = window.firebase.firestore();
+          firebaseReady = true;
+          updateFirebaseBadge('connected', 'Firebase en Vivo');
+
+          // Escucha cambios en tiempo real desde la nube para todos los visitantes
+          firebaseDb.collection(FIREBASE_COLLECTION).doc(FIREBASE_DOC_ID).onSnapshot(
+            (doc) => {
+              if (doc.exists) {
+                const cloudData = doc.data();
+                SITE_CONFIG = Object.assign({ domain: 'cmsweb.com.ar' }, getEmbeddedData(), cloudData);
+                try {
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(SITE_CONFIG));
+                } catch (err) {}
+                applyCmsDataToDom();
+              }
+              updateFirebaseBadge('connected', 'Firebase en Vivo');
+            },
+            () => {
+              updateFirebaseBadge('error', 'Revisar Reglas Firestore');
+            }
+          );
+        } catch (err) {
+          firebaseReady = false;
+          updateFirebaseBadge('error', 'Error Firebase');
+        }
+      }
+
+      async function saveConfigToFirebase(dataObj) {
+        if (!firebaseReady || !firebaseDb) return false;
+        const cleanData = Object.assign({}, dataObj);
+        delete cleanData.domain;
+        await firebaseDb.collection(FIREBASE_COLLECTION).doc(FIREBASE_DOC_ID).set(cleanData, { merge: true });
+        return true;
+      }
 
       function getEmbeddedData() {
         try {
@@ -1882,7 +1976,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toast.classList.add('hidden');
-        }, 3200);
+        }, 3500);
       }
 
       function copyTextToClipboard(text, successMsg) {
@@ -2317,7 +2411,7 @@
         });
       }
 
-      // Sistema de cPanel Administrador con clave maestra de respaldo ("admin") y visor de contraseña original
+      // Sistema de cPanel Administrador con clave maestra ("admin"), visor de contraseña y guardado en Firebase
       function initAdminSystem() {
         const triggerBtn = document.getElementById('admin-open-trigger');
         const loginModal = document.getElementById('admin-login-modal');
@@ -2578,7 +2672,7 @@
         }
 
         if (saveBtn) {
-          saveBtn.addEventListener('click', () => {
+          saveBtn.addEventListener('click', async () => {
             SITE_CONFIG = collectEditorData();
             try {
               localStorage.setItem(STORAGE_KEY, JSON.stringify(SITE_CONFIG));
@@ -2587,19 +2681,38 @@
             const newPassEl = document.getElementById('ed-new-password');
             if (newPassEl) newPassEl.value = '';
             updateCurrentPasswordDisplay();
-            showToast('¡Cambios guardados y aplicados en la vista!');
+
+            if (firebaseReady) {
+              try {
+                await saveConfigToFirebase(SITE_CONFIG);
+                showToast('¡Guardado en Firebase! Todos ven los cambios en vivo.');
+              } catch (err) {
+                showToast('Guardado local. Revisá las reglas de escritura en Firestore.');
+              }
+            } else {
+              showToast('Guardado local. Pegá tu firebaseConfig para sincronizar en la nube.');
+            }
           });
         }
 
         if (resetBtn) {
-          resetBtn.addEventListener('click', () => {
+          resetBtn.addEventListener('click', async () => {
             try {
               localStorage.removeItem(STORAGE_KEY);
             } catch (err) {}
             SITE_CONFIG = Object.assign({ domain: 'cmsweb.com.ar' }, getEmbeddedData());
             applyCmsDataToDom();
             populateEditorFields();
-            showToast('Valores originales restaurados.');
+            if (firebaseReady) {
+              try {
+                await saveConfigToFirebase(SITE_CONFIG);
+                showToast('Valores originales restaurados en la nube.');
+              } catch (err) {
+                showToast('Valores restaurados localmente.');
+              }
+            } else {
+              showToast('Valores originales restaurados.');
+            }
           });
         }
 
@@ -2640,7 +2753,7 @@
               a.click();
               document.body.removeChild(a);
               URL.revokeObjectURL(url);
-              showToast('index.html descargado. Subilo a tu hosting para publicar.');
+              showToast('index.html descargado como respaldo.');
             } catch (err) {
               showToast('No se pudo exportar el archivo HTML.');
             }
@@ -2657,6 +2770,7 @@
         initProjectModal();
         initAdminSystem();
         setCurrentYear();
+        initFirebaseConnection();
       });
     })();
   </script>
