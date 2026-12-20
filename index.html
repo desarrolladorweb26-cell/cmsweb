@@ -190,10 +190,42 @@
     body.cms-themed #site-footer .cms-footer-subtext {
       color: var(--cms-footer-text) !important;
     }
+
+    /* Pantalla de carga anti-parpadeo mientras sincroniza Firebase */
+    #cms-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--cms-bg, #060a14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    #cms-preloader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
   </style>
 </head>
 
 <body class="cms-themed bg-darkbg text-slate-100 font-sans antialiased selection:bg-cyan-400 selection:text-slate-950 overflow-x-hidden">
+
+  <!-- ================= PANTALLA DE CARGA (ESPERA A FIREBASE SIN PARPADEO) ================= -->
+  <div id="cms-preloader" aria-hidden="true">
+    <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-cyan-500/40 flex items-center justify-center shadow-xl shadow-cyan-500/15 animate-pulse">
+      <svg viewBox="0 0 40 40" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 11L6 20L14 29" stroke="#00e5ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M26 11L34 20L26 29" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M22.5 9L17.5 31" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+      </svg>
+    </div>
+    <p class="text-xs font-semibold tracking-widest uppercase text-slate-400">Cargando...</p>
+  </div>
 
   <!-- ================= NAVBAR FIJA RESPONSIVA ================= -->
   <header class="fixed top-0 inset-x-0 z-50 bg-darkbg/85 backdrop-blur-md border-b border-slate-800/80">
@@ -2169,6 +2201,17 @@
 
       let firebaseDb = null;
       let firebaseReady = false;
+      let siteRevealed = false;
+
+      // Oculta la pantalla de carga una vez que Firebase entrega los datos actualizados
+      function revealSite() {
+        if (siteRevealed) return;
+        siteRevealed = true;
+        const preloader = document.getElementById('cms-preloader');
+        if (preloader) {
+          preloader.classList.add('is-hidden');
+        }
+      }
 
       function updateFirebaseBadge(status, label) {
         const badge = document.getElementById('firebase-status-badge');
@@ -2186,6 +2229,9 @@
       }
 
       function initFirebaseConnection() {
+        // Seguro anti-bloqueo: muestra la página si la red tarda más de 1.8 segundos
+        setTimeout(revealSite, 1800);
+
         try {
           const isConfigured =
             typeof window.firebase !== 'undefined' &&
@@ -2196,6 +2242,7 @@
 
           if (!isConfigured) {
             updateFirebaseBadge('local', 'Modo Local (falta config)');
+            revealSite();
             return;
           }
 
@@ -2218,14 +2265,17 @@
                 applyCmsDataToDom();
               }
               updateFirebaseBadge('connected', 'Firebase en Vivo');
+              revealSite();
             },
             () => {
               updateFirebaseBadge('error', 'Revisar Reglas Firestore');
+              revealSite();
             }
           );
         } catch (err) {
           firebaseReady = false;
           updateFirebaseBadge('error', 'Error Firebase');
+          revealSite();
         }
       }
 
