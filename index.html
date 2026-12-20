@@ -673,30 +673,71 @@
         <!-- Grilla de Proyectos -->
         <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-          <!-- Proyecto 1: Tienda Ferretería / Comercio -->
-          <div class="project-card rounded-3xl bg-darkcard border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-cyan-400/40 transition" data-category="tienda">
+          <!-- Muestra 1: Tienda Online de Indumentaria -->
+          <div class="project-card rounded-3xl bg-darkcard border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-cyan-400/50 transition shadow-lg" data-category="tienda">
             <div>
-              <div class="h-44 bg-gradient-to-br from-blue-950 via-slate-900 to-cyan-950 p-5 flex flex-col justify-between relative">
-                <span class="self-start px-2.5 py-1 rounded-lg bg-cyan-400/15 border border-cyan-400/30 text-cyan-300 text-[11px] font-bold">Tienda Online</span>
-                <div class="flex items-center justify-between">
-                  <div class="w-14 h-14 rounded-2xl bg-slate-950/70 border border-slate-700 flex items-center justify-center text-cyan-400">
-                    <i class="fa-solid fa-store text-2xl"></i>
+              <!-- Vista previa visual tipo navegador + catálogo -->
+              <div class="h-52 bg-gradient-to-br from-slate-900 via-fuchsia-950/50 to-slate-950 p-3.5 flex flex-col justify-between relative overflow-hidden">
+                <span class="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-lg bg-cyan-400/20 border border-cyan-400/40 text-cyan-300 text-[10px] font-bold uppercase backdrop-blur-sm">Tienda Online</span>
+                <div class="w-full h-full rounded-2xl bg-slate-950 border border-slate-700/80 shadow-xl overflow-hidden flex flex-col">
+                  <!-- Barra superior mini navegador -->
+                  <div class="px-2.5 py-1.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-rose-400/80"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+                    </div>
+                    <span class="text-[9px] font-mono text-slate-400">novaurban.com.ar</span>
+                    <i class="fa-solid fa-bag-shopping text-[10px] text-pink-400"></i>
                   </div>
-                  <div class="text-right text-xs text-slate-300">
-                    <span class="block font-bold text-white">Catálogo + Carrito</span>
-                    <span>Pedido directo a WA</span>
+                  <!-- Contenido mini tienda -->
+                  <div class="p-2.5 flex-1 flex flex-col justify-between bg-gradient-to-b from-slate-950 to-slate-900">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="text-[10px] font-black tracking-wider text-white">NOVA <span class="text-pink-400">URBAN</span></p>
+                        <p class="text-[8px] text-slate-400">Nueva Colección • Envíos a todo el país</p>
+                      </div>
+                      <span class="px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 text-[8px] font-bold">20% OFF</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 my-1.5">
+                      <div class="rounded-lg bg-slate-900 border border-slate-800 p-1.5 text-center">
+                        <div class="h-9 rounded bg-gradient-to-tr from-pink-500/30 to-purple-500/20 flex items-center justify-center text-pink-300 mb-1">
+                          <i class="fa-solid fa-shirt text-xs"></i>
+                        </div>
+                        <p class="text-[8px] text-slate-300 truncate">Buzo Oversize</p>
+                        <p class="text-[9px] font-extrabold text-white">$28.900</p>
+                      </div>
+                      <div class="rounded-lg bg-slate-900 border border-slate-800 p-1.5 text-center">
+                        <div class="h-9 rounded bg-gradient-to-tr from-cyan-500/30 to-blue-500/20 flex items-center justify-center text-cyan-300 mb-1">
+                          <i class="fa-solid fa-glasses text-xs"></i>
+                        </div>
+                        <p class="text-[8px] text-slate-300 truncate">Lentes UV</p>
+                        <p class="text-[9px] font-extrabold text-white">$14.500</p>
+                      </div>
+                      <div class="rounded-lg bg-slate-900 border border-slate-800 p-1.5 text-center">
+                        <div class="h-9 rounded bg-gradient-to-tr from-amber-500/30 to-rose-500/20 flex items-center justify-center text-amber-300 mb-1">
+                          <i class="fa-solid fa-shoe-prints text-xs"></i>
+                        </div>
+                        <p class="text-[8px] text-slate-300 truncate">Zapatillas</p>
+                        <p class="text-[9px] font-extrabold text-white">$49.000</p>
+                      </div>
+                    </div>
+                    <div class="px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 flex items-center justify-between text-[8px] font-extrabold">
+                      <span><i class="fa-brands fa-whatsapp mr-1"></i>Carrito (2)</span>
+                      <span>Pedir $43.400 →</span>
+                    </div>
                   </div>
                 </div>
               </div>
               <div class="p-6">
-                <h3 class="text-lg font-bold text-white mb-2">Catálogo y Tienda para Comercios</h3>
+                <h3 class="text-lg font-bold text-white mb-2">Tienda de Indumentaria y Moda</h3>
                 <p class="text-sm text-slate-400 leading-relaxed">
-                  Ideal para ferreterías, indumentaria, gastronomía o distribuidoras. Con buscador instantáneo, promos y panel de precios.
+                  Catálogo visual con talles, ofertas destacadas y carrito que arma el pedido listo directo a tu WhatsApp.
                 </p>
               </div>
             </div>
             <div class="px-6 pb-6 flex items-center justify-between gap-3">
-              <button type="button" data-project-modal="tienda"
+              <button type="button" data-project-modal="tienda_ropa"
                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm font-semibold text-white hover:border-cyan-400 hover:text-cyan-300 transition">
                 <i class="fa-regular fa-eye"></i>
                 <span>Ver funciones</span>
@@ -709,30 +750,132 @@
             </div>
           </div>
 
-          <!-- Proyecto 2: Web Institucional / Servicios -->
-          <div class="project-card rounded-3xl bg-darkcard border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-cyan-400/40 transition" data-category="web">
+          <!-- Muestra 2: Tienda Online Ferretería / Distribuidora -->
+          <div class="project-card rounded-3xl bg-darkcard border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-cyan-400/50 transition shadow-lg" data-category="tienda">
             <div>
-              <div class="h-44 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-5 flex flex-col justify-between relative">
-                <span class="self-start px-2.5 py-1 rounded-lg bg-indigo-400/15 border border-indigo-400/30 text-indigo-300 text-[11px] font-bold">Página Web</span>
-                <div class="flex items-center justify-between">
-                  <div class="w-14 h-14 rounded-2xl bg-slate-950/70 border border-slate-700 flex items-center justify-center text-indigo-400">
-                    <i class="fa-solid fa-briefcase text-2xl"></i>
+              <!-- Vista previa visual tipo catálogo industrial -->
+              <div class="h-52 bg-gradient-to-br from-slate-900 via-amber-950/40 to-slate-950 p-3.5 flex flex-col justify-between relative overflow-hidden">
+                <span class="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold uppercase backdrop-blur-sm">Catálogo + Stock</span>
+                <div class="w-full h-full rounded-2xl bg-slate-950 border border-slate-700/80 shadow-xl overflow-hidden flex flex-col">
+                  <div class="px-2.5 py-1.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-rose-400/80"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+                    </div>
+                    <span class="text-[9px] font-mono text-slate-400">ferreterianorte.com.ar</span>
+                    <i class="fa-solid fa-cart-shopping text-[10px] text-amber-400"></i>
                   </div>
-                  <div class="text-right text-xs text-slate-300">
-                    <span class="block font-bold text-white">Web Institucional</span>
-                    <span>Alta conversión</span>
+                  <div class="p-2.5 flex-1 flex flex-col justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <div class="flex-1 px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[8px] text-slate-400 flex items-center gap-1">
+                        <i class="fa-solid fa-magnifying-glass text-amber-400"></i>
+                        <span>Buscar taladro, pinturas, bulones...</span>
+                      </div>
+                    </div>
+                    <div class="flex gap-1 my-1">
+                      <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[8px] font-extrabold">Todos</span>
+                      <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 text-[8px]">Eléctricas</span>
+                      <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 text-[8px]">Pinturería</span>
+                      <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 text-[8px]">Ofertas</span>
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                          <div class="w-7 h-7 rounded bg-amber-500/15 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-screwdriver-wrench text-[10px]"></i></div>
+                          <div>
+                            <p class="text-[9px] font-bold text-white">Taladro Percutor 650W</p>
+                            <p class="text-[8px] text-emerald-400">En stock • $64.900</p>
+                          </div>
+                        </div>
+                        <span class="px-2 py-1 rounded bg-amber-400/20 text-amber-300 text-[8px] font-bold">+ Sumar</span>
+                      </div>
+                      <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                          <div class="w-7 h-7 rounded bg-blue-500/15 text-blue-400 flex items-center justify-center"><i class="fa-solid fa-paint-roller text-[10px]"></i></div>
+                          <div>
+                            <p class="text-[9px] font-bold text-white">Látex Interior 20L</p>
+                            <p class="text-[8px] text-emerald-400">En stock • $42.500</p>
+                          </div>
+                        </div>
+                        <span class="px-2 py-1 rounded bg-amber-400/20 text-amber-300 text-[8px] font-bold">+ Sumar</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
               <div class="p-6">
-                <h3 class="text-lg font-bold text-white mb-2">Web para Profesionales y Servicios</h3>
+                <h3 class="text-lg font-bold text-white mb-2">Ferreterías y Distribuidoras</h3>
                 <p class="text-sm text-slate-400 leading-relaxed">
-                  Diseñada para estudios, estética, talleres, inmobiliarias y prestadores de servicios que buscan generar confianza y consultas.
+                  Buscador ultrarrápido por rubro o código, control de stock visible y panel simple para actualizar precios masivamente.
                 </p>
               </div>
             </div>
             <div class="px-6 pb-6 flex items-center justify-between gap-3">
-              <button type="button" data-project-modal="web"
+              <button type="button" data-project-modal="tienda_ferre"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm font-semibold text-white hover:border-cyan-400 hover:text-cyan-300 transition">
+                <i class="fa-regular fa-eye"></i>
+                <span>Ver funciones</span>
+              </button>
+              <button type="button" data-open-demo-form="tienda"
+                      class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+                <span>Pedir demo</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Muestra 3: Web Institucional para Profesionales y Servicios -->
+          <div class="project-card rounded-3xl bg-darkcard border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-cyan-400/50 transition shadow-lg" data-category="web">
+            <div>
+              <!-- Vista previa visual tipo web corporativa -->
+              <div class="h-52 bg-gradient-to-br from-slate-900 via-indigo-950/60 to-slate-950 p-3.5 flex flex-col justify-between relative overflow-hidden">
+                <span class="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-lg bg-indigo-400/20 border border-indigo-400/40 text-indigo-300 text-[10px] font-bold uppercase backdrop-blur-sm">Página Web</span>
+                <div class="w-full h-full rounded-2xl bg-slate-950 border border-slate-700/80 shadow-xl overflow-hidden flex flex-col">
+                  <div class="px-2.5 py-1.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-rose-400/80"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+                    </div>
+                    <span class="text-[9px] font-mono text-slate-400">estudiovera.com.ar</span>
+                    <i class="fa-solid fa-lock text-[9px] text-emerald-400"></i>
+                  </div>
+                  <div class="p-3 flex-1 flex flex-col justify-between bg-gradient-to-br from-indigo-950/40 to-slate-950">
+                    <div>
+                      <span class="text-[8px] font-bold uppercase tracking-wider text-indigo-300">Estudio Contable & Legal</span>
+                      <p class="text-xs font-extrabold text-white leading-tight mt-0.5">Asesoramiento claro para tu empresa</p>
+                      <div class="mt-2 flex items-center gap-1.5">
+                        <span class="px-2 py-1 rounded-md bg-indigo-500 text-white text-[8px] font-bold">Agendar consulta</span>
+                        <span class="px-2 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-300 text-[8px]">Ver servicios</span>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-800/80">
+                      <div class="p-1.5 rounded-lg bg-slate-900/90 text-center">
+                        <i class="fa-solid fa-file-invoice text-indigo-400 text-[10px]"></i>
+                        <p class="text-[8px] text-slate-300 mt-0.5">Impuestos</p>
+                      </div>
+                      <div class="p-1.5 rounded-lg bg-slate-900/90 text-center">
+                        <i class="fa-solid fa-scale-balanced text-cyan-400 text-[10px]"></i>
+                        <p class="text-[8px] text-slate-300 mt-0.5">Sociedades</p>
+                      </div>
+                      <div class="p-1.5 rounded-lg bg-slate-900/90 text-center">
+                        <i class="fa-solid fa-location-dot text-emerald-400 text-[10px]"></i>
+                        <p class="text-[8px] text-slate-300 mt-0.5">Google Maps</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Web para Profesionales y Estudios</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                  Imagen seria y moderna para estudios, consultorios, talleres, inmobiliarias y prestadores de servicios con SEO para Google.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex items-center justify-between gap-3">
+              <button type="button" data-project-modal="web_servicios"
                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm font-semibold text-white hover:border-cyan-400 hover:text-cyan-300 transition">
                 <i class="fa-regular fa-eye"></i>
                 <span>Ver funciones</span>
@@ -745,35 +888,174 @@
             </div>
           </div>
 
-          <!-- Proyecto 3: App de Torneos / Turnos / Comunidad -->
-          <div class="project-card rounded-3xl bg-darkcard border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-cyan-400/40 transition" data-category="app">
+          <!-- Muestra 4: Web y Menú Digital Gastronomía -->
+          <div class="project-card rounded-3xl bg-darkcard border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-cyan-400/50 transition shadow-lg" data-category="web">
             <div>
-              <div class="h-44 bg-gradient-to-br from-emerald-950 via-slate-900 to-blue-950 p-5 flex flex-col justify-between relative">
-                <span class="self-start px-2.5 py-1 rounded-lg bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">App & Sistema</span>
-                <div class="flex items-center justify-between">
-                  <div class="w-14 h-14 rounded-2xl bg-slate-950/70 border border-slate-700 flex items-center justify-center text-emerald-400">
-                    <i class="fa-solid fa-trophy text-2xl"></i>
+              <!-- Vista previa visual tipo carta digital -->
+              <div class="h-52 bg-gradient-to-br from-slate-900 via-orange-950/50 to-slate-950 p-3.5 flex flex-col justify-between relative overflow-hidden">
+                <span class="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-lg bg-orange-400/20 border border-orange-400/40 text-orange-300 text-[10px] font-bold uppercase backdrop-blur-sm">Carta Digital</span>
+                <div class="w-full h-full rounded-2xl bg-slate-950 border border-slate-700/80 shadow-xl overflow-hidden flex flex-col">
+                  <div class="px-2.5 py-1.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-rose-400/80"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+                    </div>
+                    <span class="text-[9px] font-mono text-slate-400">brasaburger.com.ar</span>
+                    <i class="fa-solid fa-fire text-[10px] text-orange-400"></i>
                   </div>
-                  <div class="text-right text-xs text-slate-300">
-                    <span class="block font-bold text-white">Panel en vivo</span>
-                    <span>100% Administrable</span>
+                  <div class="p-2.5 flex-1 flex flex-col justify-between">
+                    <div class="p-2 rounded-xl bg-gradient-to-r from-orange-500/20 to-amber-500/10 border border-orange-500/30 flex items-center justify-between">
+                      <div>
+                        <p class="text-[10px] font-black text-white">BRASA BURGER</p>
+                        <p class="text-[8px] text-orange-200">Delivery y Take Away • Abierto hoy</p>
+                      </div>
+                      <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[8px] font-bold">Abierto</span>
+                    </div>
+                    <div class="space-y-1.5 my-1">
+                      <div class="flex items-center justify-between px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                        <div class="flex items-center gap-2">
+                          <i class="fa-solid fa-burger text-orange-400 text-xs"></i>
+                          <span class="text-[9px] font-bold text-white">Doble Cheddar + Papas</span>
+                        </div>
+                        <span class="text-[9px] font-extrabold text-orange-300">$9.800</span>
+                      </div>
+                      <div class="flex items-center justify-between px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                        <div class="flex items-center gap-2">
+                          <i class="fa-solid fa-pizza-slice text-amber-400 text-xs"></i>
+                          <span class="text-[9px] font-bold text-white">Combo 2 Burgers + Bebida</span>
+                        </div>
+                        <span class="text-[9px] font-extrabold text-orange-300">$18.500</span>
+                      </div>
+                    </div>
+                    <div class="text-center py-1 rounded-lg bg-orange-500 text-slate-950 text-[8px] font-extrabold">
+                      <i class="fa-brands fa-whatsapp mr-1"></i>Hacer pedido ahora por WhatsApp
+                    </div>
                   </div>
                 </div>
               </div>
               <div class="p-6">
-                <h3 class="text-lg font-bold text-white mb-2">Apps de Turnos, Torneos y Gestión</h3>
+                <h3 class="text-lg font-bold text-white mb-2">Web y Menú Digital Gastronómico</h3>
                 <p class="text-sm text-slate-400 leading-relaxed">
-                  Plataformas a medida con tablas de posiciones, reserva de turnos online, portales locales o control interno de clientes y stock.
+                  Ideal para rotiserías, hamburgueserías, pizzerías y bares. Carta con QR en mesa y pedidos de delivery directo a WhatsApp.
                 </p>
               </div>
             </div>
             <div class="px-6 pb-6 flex items-center justify-between gap-3">
-              <button type="button" data-project-modal="app"
+              <button type="button" data-project-modal="web_gastro"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm font-semibold text-white hover:border-cyan-400 hover:text-cyan-300 transition">
+                <i class="fa-regular fa-eye"></i>
+                <span>Ver funciones</span>
+              </button>
+              <button type="button" data-open-demo-form="web"
+                      class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+                <span>Pedir demo</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Muestra 5: App de Turnos Online -->
+          <div class="project-card rounded-3xl bg-darkcard border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-cyan-400/50 transition shadow-lg" data-category="app">
+            <div>
+              <!-- Vista previa visual tipo App Móvil de Turnos -->
+              <div class="h-52 bg-gradient-to-br from-slate-900 via-cyan-950/60 to-slate-950 p-3.5 flex items-center justify-center relative overflow-hidden">
+                <span class="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-lg bg-cyan-400/20 border border-cyan-400/40 text-cyan-300 text-[10px] font-bold uppercase backdrop-blur-sm">App Turnos</span>
+                <!-- Marco de celular -->
+                <div class="w-48 h-full rounded-2xl bg-slate-950 border-2 border-slate-700 shadow-2xl p-2.5 flex flex-col justify-between">
+                  <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+                    <span class="text-[9px] font-extrabold text-white">STUDIO HAIR</span>
+                    <span class="px-1.5 py-0.5 rounded bg-cyan-400/15 text-cyan-300 text-[8px] font-bold">PWA</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-1 text-center my-1">
+                    <div class="py-1 rounded bg-slate-900 text-[8px] text-slate-400">Lun<br><strong class="text-white">21</strong></div>
+                    <div class="py-1 rounded bg-cyan-400 text-slate-950 text-[8px] font-extrabold">Mar<br>22</div>
+                    <div class="py-1 rounded bg-slate-900 text-[8px] text-slate-400">Mié<br><strong class="text-white">23</strong></div>
+                    <div class="py-1 rounded bg-slate-900 text-[8px] text-slate-400">Jue<br><strong class="text-white">24</strong></div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1 text-center">
+                    <span class="py-1 rounded bg-slate-900 border border-slate-800 text-[8px] text-slate-300">10:00</span>
+                    <span class="py-1 rounded bg-cyan-400/20 border border-cyan-400 text-[8px] font-bold text-cyan-300">11:30</span>
+                    <span class="py-1 rounded bg-slate-900 border border-slate-800 text-[8px] text-slate-300">15:00</span>
+                  </div>
+                  <div class="mt-1 py-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 text-center text-[8px] font-extrabold">
+                    Confirmar Turno ✓
+                  </div>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-white mb-2">App de Reserva de Turnos</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                  Pensada para barberías, estética, canchas, consultorios y talleres. Tus clientes eligen día y horario sin cruzarse mensajes.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex items-center justify-between gap-3">
+              <button type="button" data-project-modal="app_turnos"
                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm font-semibold text-white hover:border-cyan-400 hover:text-cyan-300 transition">
                 <i class="fa-regular fa-eye"></i>
                 <span>Ver funciones</span>
               </button>
               <button type="button" data-open-demo-form="app"
+                      class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+                <span>Pedir demo</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Muestra 6: App de Torneos y Panel de Gestión -->
+          <div class="project-card rounded-3xl bg-darkcard border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-cyan-400/50 transition shadow-lg" data-category="app">
+            <div>
+              <!-- Vista previa visual tipo Dashboard Deportivo / Gestión -->
+              <div class="h-52 bg-gradient-to-br from-emerald-950/70 via-slate-900 to-blue-950/60 p-3.5 flex flex-col justify-between relative overflow-hidden">
+                <span class="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-lg bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase backdrop-blur-sm">App & Panel</span>
+                <div class="w-full h-full rounded-2xl bg-slate-950 border border-slate-700/80 shadow-xl overflow-hidden flex flex-col">
+                  <div class="px-2.5 py-1.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                    <span class="text-[9px] font-extrabold text-emerald-400"><i class="fa-solid fa-trophy mr-1"></i>LIGA EN VIVO</span>
+                    <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[8px] font-bold">● FECHA 8</span>
+                  </div>
+                  <div class="p-2.5 flex-1 flex flex-col justify-between">
+                    <div class="p-1.5 rounded-lg bg-slate-900 border border-emerald-500/30 flex items-center justify-between text-[9px] font-bold">
+                      <span class="text-white">Atlético FC</span>
+                      <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">2 - 1</span>
+                      <span class="text-white">Central Sur</span>
+                    </div>
+                    <div class="space-y-1 text-[8px]">
+                      <div class="flex justify-between text-slate-400 px-1 font-semibold">
+                        <span>Pos. Equipo</span>
+                        <span>PJ · PTS</span>
+                      </div>
+                      <div class="flex justify-between px-1.5 py-1 rounded bg-slate-900/90 text-white font-semibold">
+                        <span>1° Atlético FC</span>
+                        <span class="text-emerald-400 font-bold">8 · 21</span>
+                      </div>
+                      <div class="flex justify-between px-1.5 py-1 rounded bg-slate-900/60 text-slate-300">
+                        <span>2° Unión Deportiva</span>
+                        <span class="text-cyan-400 font-bold">8 · 18</span>
+                      </div>
+                      <div class="flex justify-between px-1.5 py-1 rounded bg-slate-900/60 text-slate-300">
+                        <span>3° Central Sur</span>
+                        <span class="text-slate-300 font-bold">8 · 15</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Torneos, Clubes y Sistemas de Gestión</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                  Tablas de posiciones en vivo, fixture, goleadores o paneles privados para administrar socios, clientes, caja y stock.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex items-center justify-between gap-3">
+              <button type="button" data-project-modal="app_torneos"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm font-semibold text-white hover:border-cyan-400 hover:text-cyan-300 transition">
+                <i class="fa-regular fa-eye"></i>
+                <span>Ver funciones</span>
+              </button>
+              <button type="button" data-open-demo-form="sistema"
                       class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-cyan-400 hover:text-cyan-300">
                 <span>Pedir demo</span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
@@ -2320,40 +2602,82 @@
         let currentProjectKey = 'web';
 
         const PROJECTS_DATA = {
-          tienda: {
-            badge: 'Tienda Online / E-commerce',
-            title: 'Catálogo y Tienda para Comercios',
-            desc: 'Pensada para que tus clientes recorran tus productos desde el celular y te manden el pedido completo y ordenado directo a WhatsApp.',
+          tienda_ropa: {
+            demoType: 'tienda',
+            badge: 'Tienda Online — Indumentaria',
+            title: 'Tienda de Indumentaria y Moda',
+            desc: 'Diseñada para mostrar tus prendas con fotos grandes, talles, colores y ofertas, enviando el pedido armado directo a tu WhatsApp.',
             features: [
-              'Buscador instantáneo y filtro por categorías y marcas',
-              'Carrito de compras con cálculo automático de totales',
-              'Envío del pedido armado en un toque a tu WhatsApp',
-              'Panel editable para actualizar precios, fotos y ofertas',
-              'Diseño adaptado 100% a celulares con carga ultrarrápida'
+              'Catálogo visual por categorías (Remeras, Buzos, Accesorios, Ofertas)',
+              'Carrito de compras con cálculo automático y envío a WhatsApp',
+              'Etiquetas de descuentos, envíos y cuotas sin interés',
+              'Panel simple para cargar nuevos ingresos y cambiar precios desde el celular',
+              '0% comisiones por venta y diseño 100% adaptable a móviles'
             ]
           },
-          web: {
-            badge: 'Página Web Profesional',
-            title: 'Web para Profesionales y Servicios',
-            desc: 'Una vidriera profesional diseñada para destacar tus servicios, generar confianza inmediata y multiplicar las consultas.',
+          tienda_ferre: {
+            demoType: 'tienda',
+            badge: 'Tienda Online — Ferretería / Distribuidora',
+            title: 'Catálogo para Ferreterías y Distribuidoras',
+            desc: 'Pensada para rubros con muchos artículos: tus clientes encuentran lo que buscan en segundos y te envían la lista lista para presupuestar o entregar.',
             features: [
-              'Presentación clara de servicios, beneficios y trabajos realizados',
-              'Botones estratégicos hacia WhatsApp, Instagram y Google Maps',
-              'Formulario o cotizador rápido conectado a tu WhatsApp',
-              'Optimización SEO para aparecer en Google con tu nombre',
+              'Buscador instantáneo por nombre, marca o categoría',
+              'Indicador de stock disponible y precios actualizables en segundos',
+              'Carrito preparado para pedidos minoristas o mayoristas por WhatsApp',
+              'Sección destacada de promociones y productos más vendidos',
+              'Carga ultrarrápida desde cualquier celular'
+            ]
+          },
+          web_servicios: {
+            demoType: 'web',
+            badge: 'Página Web — Profesionales y Estudios',
+            title: 'Web para Profesionales y Servicios',
+            desc: 'Una vidriera profesional diseñada para destacar tu trayectoria, generar confianza inmediata y multiplicar las consultas.',
+            features: [
+              'Presentación clara de servicios, beneficios y preguntas frecuentes',
+              'Botones directos a WhatsApp, Instagram y ubicación en Google Maps',
+              'Formulario de consultas o solicitud de presupuestos en 1 clic',
+              'Optimización SEO para aparecer en Google con tu nombre y ciudad',
               'Certificado de seguridad SSL y conexión a tu dominio .com.ar'
             ]
           },
-          app: {
-            badge: 'App & Sistema a Medida',
-            title: 'Apps de Turnos, Torneos y Gestión',
-            desc: 'Soluciones interactivas desarrolladas a medida para organizar turnos, tablas deportivas, comunidades o el control interno de tu comercio.',
+          web_gastro: {
+            demoType: 'web',
+            badge: 'Página Web — Carta Digital Gastronomía',
+            title: 'Web y Menú Digital Gastronómico',
+            desc: 'Tu carta siempre actualizada sin volver a imprimir folletos. Ideal para recibir pedidos de delivery o take away sin comisiones de apps.',
             features: [
-              'Experiencia estilo aplicación instalable desde el navegador (PWA)',
+              'Menú dividido por secciones (Burgers, Pizzas, Combos, Bebidas)',
+              'Código QR listo para imprimir y poner en mesas o folletos',
+              'Botón de pedido directo a tu WhatsApp con el detalle del cliente',
+              'Horarios de apertura, zona de entrega y promociones del día',
+              'Edición rápida de precios y platos agotados desde el celular'
+            ]
+          },
+          app_turnos: {
+            demoType: 'app',
+            badge: 'App Web — Reserva de Turnos',
+            title: 'App de Reserva de Turnos Online',
+            desc: 'Ahorrá horas respondiendo disponibilidad por chat. Tus clientes ven los horarios libres y reservan en 30 segundos.',
+            features: [
+              'Calendario interactivo con días y horarios disponibles en tiempo real',
+              'Selección de servicio o profesional antes de confirmar',
+              'Confirmación automática del turno por WhatsApp',
+              'Instalable en el celular como app (PWA) sin pasar por tiendas',
+              'Panel privado para bloquear horarios y ver tu agenda del día'
+            ]
+          },
+          app_torneos: {
+            demoType: 'sistema',
+            badge: 'App & Sistema — Torneos y Gestión',
+            title: 'Apps de Torneos, Clubes y Gestión',
+            desc: 'Plataformas a medida para organizar campeonatos deportivos, clubes o el control interno de ventas, clientes y caja de tu negocio.',
+            features: [
+              'Tablas de posiciones, fixture, resultados y goleadores en vivo',
               'Panel administrativo privado con usuario y contraseña',
-              'Actualización de datos en vivo (stock, turnos o resultados)',
-              'Reportes claros y exportación de información',
-              'Arquitectura escalable para sumar nuevas funciones cuando crezcas'
+              'Base de datos en la nube con actualización instantánea',
+              'Reportes claros de socios, stock, caja o inscripciones',
+              'Escalable para sumar nuevas funciones cuando tu proyecto crezca'
             ]
           }
         };
@@ -2367,17 +2691,17 @@
         function openModal(key) {
           const data = PROJECTS_DATA[key];
           if (!data) return;
-          currentProjectKey = key;
+          currentProjectKey = data.demoType || key;
 
-          if (badgeEl) badgeEl.textContent = data.badge;
-          titleEl.textContent = data.title;
-          if (descEl) descEl.textContent = data.desc;
+          if (badgeEl) badgeEl.textContent = data.badge || '';
+          titleEl.textContent = data.title || '';
+          if (descEl) descEl.textContent = data.desc || '';
 
           featuresEl.innerHTML = '';
-          data.features.forEach((feat) => {
+          (data.features || []).forEach((feat) => {
             const li = document.createElement('li');
             li.className = 'flex items-start gap-2.5';
-            li.innerHTML = '<i class="fa-solid fa-check text-cyan-400 mt-1 text-xs shrink-0"></i><span></span>';
+            li.innerHTML = '<i class="fa-solid fa-circle-check text-cyan-400 mt-1 shrink-0"></i><span></span>';
             li.querySelector('span').textContent = feat;
             featuresEl.appendChild(li);
           });
@@ -2386,13 +2710,6 @@
           modal.classList.add('flex');
           document.body.classList.add('overflow-hidden');
         }
-
-        demoBtn.addEventListener('click', () => {
-          closeModal();
-          if (typeof openDemoFormFn === 'function') {
-            openDemoFormFn(currentProjectKey);
-          }
-        });
 
         openButtons.forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -2409,11 +2726,18 @@
             closeModal();
           }
         });
+
+        demoBtn.addEventListener('click', () => {
+          closeModal();
+          if (typeof openDemoFormFn === 'function') {
+            openDemoFormFn(currentProjectKey);
+          }
+        });
       }
 
       // Sistema de cPanel Administrador con clave maestra ("admin"), visor de contraseña y guardado en Firebase
       function initAdminSystem() {
-        const triggerBtn = document.getElementById('admin-open-trigger');
+        const openTrigger = document.getElementById('admin-open-trigger');
         const loginModal = document.getElementById('admin-login-modal');
         const loginClose = document.getElementById('admin-login-close');
         const loginForm = document.getElementById('admin-login-form');
@@ -2423,150 +2747,26 @@
         const panelModal = document.getElementById('admin-panel-modal');
         const panelClose = document.getElementById('admin-panel-close');
         const recoveryBanner = document.getElementById('admin-recovery-banner');
+
+        const tabButtons = document.querySelectorAll('.admin-tab-btn');
+        const tabPanels = document.querySelectorAll('.admin-tab-panel');
+        const presetButtons = document.querySelectorAll('[data-theme-preset]');
+        const colorInputs = document.querySelectorAll('[data-ed-color]');
+        const fieldInputs = document.querySelectorAll('[data-ed-field]');
+
         const currentPassDisplay = document.getElementById('ed-current-password-display');
-        const toggleOriginalBtn = document.getElementById('toggle-original-pass-btn');
-        const toggleOriginalIcon = document.getElementById('toggle-original-pass-icon');
-        const toggleOriginalLabel = document.getElementById('toggle-original-pass-label');
-        const copyOriginalBtn = document.getElementById('copy-original-pass-btn');
+        const togglePassBtn = document.getElementById('toggle-original-pass-btn');
+        const togglePassIcon = document.getElementById('toggle-original-pass-icon');
+        const togglePassLabel = document.getElementById('toggle-original-pass-label');
+        const copyPassBtn = document.getElementById('copy-original-pass-btn');
+        const newPassInput = document.getElementById('ed-new-password');
 
         const saveBtn = document.getElementById('admin-save-btn');
         const resetBtn = document.getElementById('admin-reset-btn');
         const downloadBtn = document.getElementById('admin-download-html');
 
-        if (!loginModal || !panelModal) return;
+        if (!openTrigger || !loginModal || !panelModal) return;
 
-        function openLogin() {
-          if (passInput) passInput.value = '';
-          if (loginError) loginError.classList.add('hidden');
-          loginModal.classList.remove('hidden');
-          loginModal.classList.add('flex');
-          document.body.classList.add('overflow-hidden');
-          if (passInput) setTimeout(() => passInput.focus(), 80);
-        }
-
-        function closeLogin() {
-          loginModal.classList.add('hidden');
-          loginModal.classList.remove('flex');
-          document.body.classList.remove('overflow-hidden');
-        }
-
-        function updateCurrentPasswordDisplay() {
-          if (currentPassDisplay) {
-            currentPassDisplay.value = decodePassKey(SITE_CONFIG.passKey) || 'cmsweb2026';
-            currentPassDisplay.type = 'text';
-          }
-          if (toggleOriginalIcon) {
-            toggleOriginalIcon.className = 'fa-regular fa-eye-slash';
-          }
-          if (toggleOriginalLabel) {
-            toggleOriginalLabel.textContent = 'Ocultar';
-          }
-        }
-
-        function populateEditorFields() {
-          document.querySelectorAll('[data-ed-field]').forEach((el) => {
-            const key = el.getAttribute('data-ed-field');
-            if (key) {
-              el.value = typeof SITE_CONFIG[key] === 'string' ? SITE_CONFIG[key] : '';
-            }
-          });
-          document.querySelectorAll('[data-ed-color]').forEach((el) => {
-            const key = el.getAttribute('data-ed-color');
-            if (key && SITE_CONFIG[key]) {
-              el.value = SITE_CONFIG[key];
-              const hexEl = document.querySelector('[data-color-hex="' + key + '"]');
-              if (hexEl) hexEl.textContent = SITE_CONFIG[key];
-            }
-          });
-          const newPassEl = document.getElementById('ed-new-password');
-          if (newPassEl) newPassEl.value = '';
-          updateCurrentPasswordDisplay();
-        }
-
-        function openPanel(usedRecoveryKey) {
-          populateEditorFields();
-          if (recoveryBanner) {
-            if (usedRecoveryKey) {
-              recoveryBanner.classList.remove('hidden');
-            } else {
-              recoveryBanner.classList.add('hidden');
-            }
-          }
-          panelModal.classList.remove('hidden');
-          panelModal.classList.add('flex');
-          document.body.classList.add('overflow-hidden');
-        }
-
-        function closePanel() {
-          panelModal.classList.add('hidden');
-          panelModal.classList.remove('flex');
-          document.body.classList.remove('overflow-hidden');
-        }
-
-        function collectEditorData() {
-          const updated = Object.assign({}, SITE_CONFIG);
-          document.querySelectorAll('[data-ed-field]').forEach((el) => {
-            const key = el.getAttribute('data-ed-field');
-            if (!key) return;
-            let value = el.value.trim();
-            if (key === 'whatsappNumber') {
-              value = value.replace(/\D/g, '') || SITE_CONFIG.whatsappNumber;
-            } else if (key === 'instagramHandle') {
-              value = value.replace(/^@/, '');
-            }
-            updated[key] = value;
-          });
-          document.querySelectorAll('[data-ed-color]').forEach((el) => {
-            const key = el.getAttribute('data-ed-color');
-            if (key && el.value) {
-              updated[key] = el.value;
-            }
-          });
-
-          const newPassEl = document.getElementById('ed-new-password');
-          const newPass = newPassEl ? newPassEl.value.trim() : '';
-          if (newPass.length >= 4) {
-            updated.passKey = encodePassKey(newPass);
-          }
-          return updated;
-        }
-
-        // Navegación por pestañas del cPanel
-        const tabBtns = document.querySelectorAll('.admin-tab-btn');
-        const tabPanels = document.querySelectorAll('.admin-tab-panel');
-        tabBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-admin-tab');
-            tabBtns.forEach((b) => {
-              b.classList.remove('bg-cyan-400', 'text-slate-950');
-              b.classList.add('bg-slate-800', 'text-slate-300');
-            });
-            btn.classList.remove('bg-slate-800', 'text-slate-300');
-            btn.classList.add('bg-cyan-400', 'text-slate-950');
-
-            tabPanels.forEach((p) => {
-              if (p.id === targetId) {
-                p.classList.remove('hidden');
-              } else {
-                p.classList.add('hidden');
-              }
-            });
-          });
-        });
-
-        // Vista previa en vivo al mover los selectores de color
-        document.querySelectorAll('[data-ed-color]').forEach((input) => {
-          input.addEventListener('input', () => {
-            const key = input.getAttribute('data-ed-color');
-            if (!key) return;
-            SITE_CONFIG[key] = input.value;
-            const hexEl = document.querySelector('[data-color-hex="' + key + '"]');
-            if (hexEl) hexEl.textContent = input.value;
-            applyThemeColors();
-          });
-        });
-
-        // Paletas de colores rápidas en 1 clic
         const THEME_PRESETS = {
           cyan: {
             themeBg: '#060a14',
@@ -2579,21 +2779,21 @@
           },
           emerald: {
             themeBg: '#040d0a',
-            themeCard: '#0c1f1a',
+            themeCard: '#0c1f18',
             themeText: '#ecfdf5',
             themeAccent: '#10b981',
             themeAccent2: '#059669',
             themeFooterBg: '#020806',
-            themeFooterText: '#a7f3d0'
+            themeFooterText: '#94a3b8'
           },
           violet: {
             themeBg: '#0b0614',
-            themeCard: '#19102e',
+            themeCard: '#170f29',
             themeText: '#f5f3ff',
             themeAccent: '#e879f9',
             themeAccent2: '#7c3aed',
             themeFooterBg: '#06030d',
-            themeFooterText: '#c4b5fd'
+            themeFooterText: '#a78bfa'
           },
           gold: {
             themeBg: '#0c0a09',
@@ -2601,177 +2801,306 @@
             themeText: '#fafaf9',
             themeAccent: '#f59e0b',
             themeAccent2: '#ea580c',
-            themeFooterBg: '#070605',
-            themeFooterText: '#d6d3d1'
+            themeFooterBg: '#090706',
+            themeFooterText: '#a8a29e'
           }
         };
 
-        document.querySelectorAll('[data-theme-preset]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const presetKey = btn.getAttribute('data-theme-preset');
-            const preset = THEME_PRESETS[presetKey];
-            if (!preset) return;
-            Object.assign(SITE_CONFIG, preset);
-            populateEditorFields();
-            applyThemeColors();
-            showToast('Paleta aplicada en vivo. Tocá Guardar cambios para fijarla.');
+        function switchTab(tabId) {
+          tabButtons.forEach((btn) => {
+            const isActive = btn.getAttribute('data-admin-tab') === tabId;
+            if (isActive) {
+              btn.classList.remove('bg-slate-800', 'text-slate-300');
+              btn.classList.add('bg-cyan-400', 'text-slate-950');
+            } else {
+              btn.classList.remove('bg-cyan-400', 'text-slate-950');
+              btn.classList.add('bg-slate-800', 'text-slate-300');
+            }
           });
+          tabPanels.forEach((panel) => {
+            if (panel.id === tabId) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        }
+
+        function syncColorHexLabels() {
+          colorInputs.forEach((input) => {
+            const key = input.getAttribute('data-ed-color');
+            const hexEl = document.querySelector('[data-color-hex="' + key + '"]');
+            if (hexEl) hexEl.textContent = input.value;
+          });
+        }
+
+        function populateAdminFields() {
+          fieldInputs.forEach((input) => {
+            const key = input.getAttribute('data-ed-field');
+            if (key && typeof SITE_CONFIG[key] === 'string') {
+              input.value = SITE_CONFIG[key];
+            }
+          });
+          colorInputs.forEach((input) => {
+            const key = input.getAttribute('data-ed-color');
+            if (key && typeof SITE_CONFIG[key] === 'string') {
+              input.value = SITE_CONFIG[key];
+            }
+          });
+          syncColorHexLabels();
+
+          if (currentPassDisplay) {
+            currentPassDisplay.value = decodePassKey(SITE_CONFIG.passKey);
+            currentPassDisplay.type = 'text';
+          }
+          if (newPassInput) newPassInput.value = '';
+        }
+
+        function openLoginModal() {
+          if (loginError) loginError.classList.add('hidden');
+          if (passInput) passInput.value = '';
+          loginModal.classList.remove('hidden');
+          loginModal.classList.add('flex');
+          document.body.classList.add('overflow-hidden');
+          if (passInput) setTimeout(() => passInput.focus(), 100);
+        }
+
+        function closeLoginModal() {
+          loginModal.classList.add('hidden');
+          loginModal.classList.remove('flex');
+          document.body.classList.remove('overflow-hidden');
+        }
+
+        function openAdminPanel(usedRecovery) {
+          populateAdminFields();
+          switchTab('tab-colores');
+          if (recoveryBanner) {
+            if (usedRecovery) {
+              recoveryBanner.classList.remove('hidden');
+            } else {
+              recoveryBanner.classList.add('hidden');
+            }
+          }
+          panelModal.classList.remove('hidden');
+          panelModal.classList.add('flex');
+          document.body.classList.add('overflow-hidden');
+        }
+
+        function closeAdminPanel() {
+          panelModal.classList.add('hidden');
+          panelModal.classList.remove('flex');
+          document.body.classList.remove('overflow-hidden');
+        }
+
+        openTrigger.addEventListener('click', openLoginModal);
+        if (loginClose) loginClose.addEventListener('click', closeLoginModal);
+        loginModal.addEventListener('click', (e) => {
+          if (e.target === loginModal) closeLoginModal();
         });
 
-        if (triggerBtn) triggerBtn.addEventListener('click', openLogin);
-        if (loginClose) loginClose.addEventListener('click', closeLogin);
-        if (panelClose) panelClose.addEventListener('click', closePanel);
-
-        if (toggleOriginalBtn && currentPassDisplay) {
-          toggleOriginalBtn.addEventListener('click', () => {
-            const isVisible = currentPassDisplay.type === 'text';
-            currentPassDisplay.type = isVisible ? 'password' : 'text';
-            if (toggleOriginalIcon) {
-              toggleOriginalIcon.className = isVisible ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash';
-            }
-            if (toggleOriginalLabel) {
-              toggleOriginalLabel.textContent = isVisible ? 'Mostrar' : 'Ocultar';
-            }
-          });
-        }
-
-        if (copyOriginalBtn && currentPassDisplay) {
-          copyOriginalBtn.addEventListener('click', () => {
-            copyTextToClipboard(currentPassDisplay.value, 'Contraseña copiada al portapapeles.');
-          });
-        }
+        if (panelClose) panelClose.addEventListener('click', closeAdminPanel);
+        panelModal.addEventListener('click', (e) => {
+          if (e.target === panelModal) closeAdminPanel();
+        });
 
         document.addEventListener('keydown', (e) => {
-          if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
-            e.preventDefault();
-            openLogin();
+          if (e.key === 'Escape') {
+            if (!loginModal.classList.contains('hidden')) closeLoginModal();
+            if (!panelModal.classList.contains('hidden')) closeAdminPanel();
           }
         });
-        if (window.location.hash === '#admin') {
-          openLogin();
-        }
 
+        // Autenticación con contraseña configurada o clave maestra ("admin")
         if (loginForm) {
           loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const entered = passInput ? passInput.value : '';
-            const enteredEncoded = JSON.stringify(encodePassKey(entered));
-            const expectedEncoded = JSON.stringify(SITE_CONFIG.passKey || []);
-            const masterEncoded = JSON.stringify(MASTER_RECOVERY_KEY);
+            const entered = (passInput?.value || '').trim();
+            const storedPass = decodePassKey(SITE_CONFIG.passKey);
+            const masterPass = decodePassKey(MASTER_RECOVERY_KEY);
 
-            const isUserPass = enteredEncoded === expectedEncoded;
-            const isMasterRecovery = enteredEncoded === masterEncoded;
-
-            if (isUserPass || isMasterRecovery) {
-              closeLogin();
-              openPanel(isMasterRecovery && !isUserPass);
+            if (entered && (entered === storedPass || entered === masterPass)) {
+              const usedRecovery = entered === masterPass && entered !== storedPass;
+              closeLoginModal();
+              openAdminPanel(usedRecovery);
             } else if (loginError) {
               loginError.classList.remove('hidden');
             }
           });
         }
 
+        // Navegación de pestañas del cPanel
+        tabButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            switchTab(btn.getAttribute('data-admin-tab'));
+          });
+        });
+
+        // Paletas rápidas de color
+        presetButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const preset = THEME_PRESETS[btn.getAttribute('data-theme-preset')];
+            if (!preset) return;
+            Object.keys(preset).forEach((key) => {
+              SITE_CONFIG[key] = preset[key];
+              const input = document.querySelector('[data-ed-color="' + key + '"]');
+              if (input) input.value = preset[key];
+            });
+            syncColorHexLabels();
+            applyThemeColors();
+            showToast('Paleta aplicada en vista previa.');
+          });
+        });
+
+        // Cambios en vivo de selectores de color
+        colorInputs.forEach((input) => {
+          input.addEventListener('input', () => {
+            const key = input.getAttribute('data-ed-color');
+            if (key) {
+              SITE_CONFIG[key] = input.value;
+              syncColorHexLabels();
+              applyThemeColors();
+            }
+          });
+        });
+
+        // Mostrar / ocultar y copiar contraseña actual
+        if (togglePassBtn && currentPassDisplay) {
+          togglePassBtn.addEventListener('click', () => {
+            const isHidden = currentPassDisplay.type === 'password';
+            currentPassDisplay.type = isHidden ? 'text' : 'password';
+            if (togglePassIcon) {
+              togglePassIcon.className = isHidden ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+            }
+            if (togglePassLabel) {
+              togglePassLabel.textContent = isHidden ? 'Ocultar' : 'Mostrar';
+            }
+          });
+        }
+
+        if (copyPassBtn && currentPassDisplay) {
+          copyPassBtn.addEventListener('click', () => {
+            copyTextToClipboard(currentPassDisplay.value, '¡Contraseña copiada!');
+          });
+        }
+
+        // Guardar cambios en localStorage + Firebase Firestore
         if (saveBtn) {
           saveBtn.addEventListener('click', async () => {
-            SITE_CONFIG = collectEditorData();
+            fieldInputs.forEach((input) => {
+              const key = input.getAttribute('data-ed-field');
+              if (key) SITE_CONFIG[key] = input.value.trim();
+            });
+            colorInputs.forEach((input) => {
+              const key = input.getAttribute('data-ed-color');
+              if (key) SITE_CONFIG[key] = input.value;
+            });
+
+            const newPass = (newPassInput?.value || '').trim();
+            if (newPass) {
+              if (newPass.length < 4) {
+                showToast('La nueva contraseña debe tener al menos 4 caracteres.');
+                return;
+              }
+              SITE_CONFIG.passKey = encodePassKey(newPass);
+              if (currentPassDisplay) currentPassDisplay.value = newPass;
+              if (newPassInput) newPassInput.value = '';
+            }
+
+            applyCmsDataToDom();
+
             try {
               localStorage.setItem(STORAGE_KEY, JSON.stringify(SITE_CONFIG));
             } catch (err) {}
-            applyCmsDataToDom();
-            const newPassEl = document.getElementById('ed-new-password');
-            if (newPassEl) newPassEl.value = '';
-            updateCurrentPasswordDisplay();
 
-            if (firebaseReady) {
-              try {
-                await saveConfigToFirebase(SITE_CONFIG);
-                showToast('¡Guardado en Firebase! Todos ven los cambios en vivo.');
-              } catch (err) {
-                showToast('Guardado local. Revisá las reglas de escritura en Firestore.');
+            try {
+              const savedCloud = await saveConfigToFirebase(SITE_CONFIG);
+              if (savedCloud) {
+                showToast('¡Cambios guardados en vivo en Firebase!');
+              } else {
+                showToast('Cambios guardados localmente en este navegador.');
               }
-            } else {
-              showToast('Guardado local. Pegá tu firebaseConfig para sincronizar en la nube.');
+            } catch (err) {
+              updateFirebaseBadge('error', 'Error al guardar en nube');
+              showToast('Guardado local OK (revisá las reglas de Firestore).');
             }
           });
         }
 
+        // Restaurar valores originales con doble clic seguro (sin confirm())
+        let resetConfirmTimer = null;
+        let resetArmed = false;
         if (resetBtn) {
           resetBtn.addEventListener('click', async () => {
+            if (!resetArmed) {
+              resetArmed = true;
+              resetBtn.textContent = '¿Confirmar?';
+              resetBtn.classList.add('border-rose-500', 'text-rose-300');
+              clearTimeout(resetConfirmTimer);
+              resetConfirmTimer = setTimeout(() => {
+                resetArmed = false;
+                resetBtn.textContent = 'Restaurar';
+                resetBtn.classList.remove('border-rose-500', 'text-rose-300');
+              }, 4000);
+              return;
+            }
+
+            resetArmed = false;
+            clearTimeout(resetConfirmTimer);
+            resetBtn.textContent = 'Restaurar';
+            resetBtn.classList.remove('border-rose-500', 'text-rose-300');
+
+            SITE_CONFIG = Object.assign({ domain: 'cmsweb.com.ar' }, getEmbeddedData());
             try {
               localStorage.removeItem(STORAGE_KEY);
             } catch (err) {}
-            SITE_CONFIG = Object.assign({ domain: 'cmsweb.com.ar' }, getEmbeddedData());
+            populateAdminFields();
             applyCmsDataToDom();
-            populateEditorFields();
-            if (firebaseReady) {
-              try {
-                await saveConfigToFirebase(SITE_CONFIG);
-                showToast('Valores originales restaurados en la nube.');
-              } catch (err) {
-                showToast('Valores restaurados localmente.');
-              }
-            } else {
-              showToast('Valores originales restaurados.');
-            }
+
+            try {
+              await saveConfigToFirebase(SITE_CONFIG);
+            } catch (err) {}
+            showToast('Valores originales restaurados.');
           });
         }
 
+        // Descargar respaldo completo de index.html con los datos actuales embebidos
         if (downloadBtn) {
           downloadBtn.addEventListener('click', () => {
             try {
-              SITE_CONFIG = collectEditorData();
-              applyCmsDataToDom();
-              updateCurrentPasswordDisplay();
-
-              const clone = document.documentElement.cloneNode(true);
-              const dataScript = clone.querySelector('#cms-embedded-data');
-              if (dataScript) {
-                const toEmbed = Object.assign({}, SITE_CONFIG);
-                delete toEmbed.domain;
-                dataScript.textContent = '\n' + JSON.stringify(toEmbed, null, 2) + '\n  ';
+              const embeddedScript = document.getElementById('cms-embedded-data');
+              const backupData = Object.assign({}, SITE_CONFIG);
+              delete backupData.domain;
+              if (embeddedScript) {
+                embeddedScript.textContent = '\n    ' + JSON.stringify(backupData, null, 2) + '\n  ';
               }
-              ['#admin-login-modal', '#admin-panel-modal', '#project-modal', '#demo-form-modal', '#admin-recovery-banner', '#toast'].forEach((sel) => {
-                const m = clone.querySelector(sel);
-                if (m) {
-                  m.classList.add('hidden');
-                  m.classList.remove('flex');
-                }
-              });
-              const clonedPassDisplay = clone.querySelector('#ed-current-password-display');
-              if (clonedPassDisplay) clonedPassDisplay.setAttribute('value', '');
-
-              const bodyClone = clone.querySelector('body');
-              if (bodyClone) bodyClone.classList.remove('overflow-hidden');
-
-              const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+              const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
               const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
               const url = URL.createObjectURL(blob);
-              const a = document.createElement('a');
-              a.href = url;
-              a.download = 'index.html';
-              document.body.appendChild(a);
-              a.click();
-              document.body.removeChild(a);
+              const link = document.createElement('a');
+              link.href = url;
+              link.download = 'index.html';
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
               URL.revokeObjectURL(url);
-              showToast('index.html descargado como respaldo.');
+              showToast('Descargando respaldo de index.html...');
             } catch (err) {
-              showToast('No se pudo exportar el archivo HTML.');
+              showToast('No se pudo generar el respaldo HTML.');
             }
           });
         }
       }
 
-      document.addEventListener('DOMContentLoaded', () => {
-        applyCmsDataToDom();
-        initMobileMenu();
-        initProjectFilters();
-        initDemoRequestForm();
-        initFaqAccordion();
-        initProjectModal();
-        initAdminSystem();
-        setCurrentYear();
-        initFirebaseConnection();
-      });
+      // ================= INICIALIZACIÓN GENERAL =================
+      applyCmsDataToDom();
+      initMobileMenu();
+      initProjectFilters();
+      setCurrentYear();
+      initFaqAccordion();
+      initDemoRequestForm();
+      initProjectModal();
+      initAdminSystem();
+      initFirebaseConnection();
     })();
   </script>
 </body>
